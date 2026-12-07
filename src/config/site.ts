@@ -14,11 +14,8 @@ export const SITE = {
   contactEmail: 'quangha2611@gmail.com',
 } as const
 
-/** Danh mục sản phẩm. Thêm/bớt danh mục ở đây; filter tự ẩn danh mục chưa có sản phẩm. */
-export const CATEGORIES = [
-  'Dụng cụ tập',
-  'Phụ kiện tập',
-  'Thực phẩm bổ sung',
-  'Trang phục tập',
-  'Phục hồi & chăm sóc',
-] as const
+/**
+ * Danh mục sản phẩm (nút "Tất cả" có sẵn trong bộ lọc).
+ * Một sản phẩm có thể thuộc nhiều danh mục; filter tự ẩn danh mục chưa có sản phẩm.
+ */
+export const CATEGORIES = ['Nam', 'Nữ'] as const

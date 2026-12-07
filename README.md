@@ -28,7 +28,7 @@ Thư mục `dist/` là site tĩnh, deploy được lên Vercel, Netlify, Cloudfl
   name: 'Tên sản phẩm',
   description: 'Một câu ngắn, dễ hiểu',
   image: '/products/ten-anh.webp',        // tuỳ chọn; bỏ trống → ảnh mặc định
-  category: 'Dụng cụ tập',                // phải nằm trong CATEGORIES (src/config/site.ts)
+  categories: ['Nam', 'Nữ'],              // một hoặc nhiều danh mục trong CATEGORIES (src/config/site.ts)
   price: '129.000đ',                      // tuỳ chọn
   badge: 'Đáng mua',                      // tuỳ chọn
   shopeeUrl: 'https://s.shopee.vn/xxxx',  // link affiliate; để trống → card hiện "Sắp có link"
@@ -36,7 +36,7 @@ Thư mục `dist/` là site tĩnh, deploy được lên Vercel, Netlify, Cloudfl
 ```
 
 - Thứ tự hiển thị theo `order`, số nhỏ hiện trước. Muốn đưa một món lên đầu, chỉ cần đổi số `order` (ví dụ `0` hoặc `-1`), không cần di chuyển cả khối code. Sản phẩm không có `order` xếp sau cùng, theo thứ tự trong file.
-- Bộ lọc danh mục chỉ hiện khi có từ 6 sản phẩm trở lên và ít nhất 2 danh mục. Danh mục chưa có sản phẩm tự động bị ẩn.
+- Bộ lọc gồm "Tất cả", "Nam", "Nữ". Sản phẩm dùng được cho cả hai thì ghi `categories: ['Nam', 'Nữ']`, sẽ hiện ở cả hai tab. Bộ lọc chỉ hiện khi có từ 6 sản phẩm trở lên và ít nhất 2 danh mục; danh mục chưa có sản phẩm tự động bị ẩn.
 - Nếu mảng rỗng, trang hiện thông báo "Mình đang cập nhật…".
 
 **Ảnh sản phẩm:** dùng ảnh vuông khoảng 800×800, định dạng `.webp` hoặc `.jpg`, dung lượng dưới 100KB. Có thể đặt file vào `public/products/` hoặc dán link ảnh đầy đủ. Sản phẩm chưa có ảnh, hoặc có link ảnh bị lỗi, sẽ tự hiện ảnh mặc định `public/products/default.svg`.

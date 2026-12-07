@@ -13,7 +13,8 @@ export interface Product {
    * Bỏ trống → dùng ảnh mặc định.
    */
   image?: string
-  category: Category
+  /** Một hoặc nhiều danh mục, ví dụ ['Nam', 'Nữ'] cho sản phẩm dùng được cho cả hai */
+  categories: Category[]
   price?: string
   badge?: string
   /** Bỏ trống hoặc chuỗi rỗng → card hiển thị trạng thái "Sắp có link" */

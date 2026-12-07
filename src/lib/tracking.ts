@@ -25,7 +25,7 @@ export function trackEvent(event: TrackingEvent): void {
       const { product } = event
       // Google Analytics 4
       window.gtag?.('event', 'select_item', {
-        items: [{ item_id: product.id, item_name: product.name, item_category: product.category }],
+        items: [{ item_id: product.id, item_name: product.name, item_category: product.categories.join(', ') }],
       })
       // Meta Pixel
       window.fbq?.('track', 'ViewContent', { content_ids: [product.id], content_name: product.name })

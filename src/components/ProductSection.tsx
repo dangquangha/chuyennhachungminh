@@ -15,12 +15,12 @@ export default function ProductSection({ products }: { products: Product[] }) {
 
   const { categories, counts } = useMemo(() => {
     const counts: Record<string, number> = { [ALL]: products.length }
-    for (const p of products) counts[p.category] = (counts[p.category] ?? 0) + 1
+    for (const p of products) for (const c of new Set(p.categories)) counts[c] = (counts[c] ?? 0) + 1
     return { categories: CATEGORIES.filter((c) => counts[c]), counts }
   }, [products])
 
   const showFilter = products.length >= MIN_PRODUCTS_FOR_FILTER && categories.length > 1
-  const visible = active === ALL ? products : products.filter((p) => p.category === active)
+  const visible = active === ALL ? products : products.filter((p) => (p.categories as string[]).includes(active))
 
   const handleChange = (cat: string) => {
     setActive(cat)
