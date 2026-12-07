@@ -92,4 +92,13 @@ export const products: Product[] = [
     shopeeUrl: 'https://s.shopee.vn/2VtsIXvRJ1',
     image: 'https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lstn0bd0cmh0a2.webp',
   },
+  {
+    id: '09',
+    order: 9,
+    name: 'Nước súc miệng Valentine',
+    description: 'Giúp ngăn ngừa nhiệt miệng, hôi miệng, hơi thở thơm mát cả ngày',
+    categories: ['Nam', 'Nữ'],
+    shopeeUrl: 'https://s.shopee.vn/2qWj8opTcR',
+    image: 'https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwa2q22ngc256d.webp',
+  },
 ]
