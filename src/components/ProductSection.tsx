@@ -54,7 +54,7 @@ export default function ProductSection({ products }: { products: Product[] }) {
   }
 
   return (
-    <section ref={sectionRef} id="san-pham" aria-labelledby="products-title" className="mt-8 scroll-mt-2">
+    <section ref={sectionRef} id="san-pham" aria-labelledby="products-title" className="mt-5 scroll-mt-2">
       <SectionTitle id="products-title" title="Đồ tập mình đã dùng" subtitle={`${products.length} món đã được chia sẻ trên TikTok`} />
 
       {/* Ô tìm kiếm + bộ lọc dính trên đầu khi cuộn */}
