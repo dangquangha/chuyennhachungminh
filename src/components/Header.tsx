@@ -1,22 +1,27 @@
 import { SITE } from '../config/site'
 import { trackEvent } from '../lib/tracking'
-import { MailIcon, TikTokIcon } from './icons'
+import { FacebookIcon, MailIcon, TikTokIcon } from './icons'
 
 export default function Header() {
+  // "WHY BODY?" → chữ đầu trắng, phần sau cyan như logo
+  const [first, ...rest] = SITE.name.split(' ')
+
   return (
     <header className="flex flex-col items-center pt-8 pb-2 text-center sm:pt-12">
-      <div className="rounded-full bg-white p-1 shadow-soft ring-1 ring-line">
+      <div className="rounded-full bg-black shadow-glow">
         <img
           src={SITE.avatar}
-          alt={`Ảnh đại diện ${SITE.name}`}
-          width={84}
-          height={84}
+          alt={`Logo ${SITE.name}`}
+          width={112}
+          height={112}
           fetchPriority="high"
-          className="size-[84px] rounded-full object-cover"
+          className="size-28 rounded-full object-cover"
         />
       </div>
 
-      <h1 className="mt-3 font-display text-[1.6rem] leading-tight font-bold text-ink">{SITE.name}</h1>
+      <h1 className="mt-4 font-display text-[1.9rem] leading-tight font-black tracking-tight text-ink italic">
+        {first} {rest.length > 0 && <span className="text-primary-strong">{rest.join(' ')}</span>}
+      </h1>
       <p className="mt-1 text-[0.95rem] text-balance text-muted">{SITE.tagline}</p>
 
       {false && (
@@ -32,6 +37,19 @@ export default function Header() {
           >
             <TikTokIcon className="size-5" />
           </a>
+          {SITE.facebookUrl && (
+            <a
+              href={SITE.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent({ name: 'outbound_click', target: 'facebook', placement: 'header' })}
+              className="btn-icon"
+              aria-label="Facebook WHY BODY? (mở tab mới)"
+              title="Facebook"
+            >
+              <FacebookIcon className="size-5" />
+            </a>
+          )}
           {SITE.contactEmail && (
             <a
               href={`mailto:${SITE.contactEmail}`}

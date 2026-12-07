@@ -1,6 +1,6 @@
-# Chuyện nhà chúng mình: trang link sản phẩm
+# WHY BODY?: trang link sản phẩm
 
-Landing page đặt trong bio TikTok. Trang tổng hợp những món đồ kênh đã review và dẫn người xem sang Shopee.
+Landing page đặt trong bio TikTok. Trang tổng hợp dụng cụ tập, phụ kiện gym và những món đồ kênh WHY BODY? đã review và dẫn người xem sang Shopee.
 
 React 19 + TypeScript + Vite + Tailwind CSS v4. Mobile-first, HTML được prerender sẵn lúc build để trang hiện nhanh.
 
@@ -26,9 +26,9 @@ Thư mục `dist/` là site tĩnh, deploy được lên Vercel, Netlify, Cloudfl
   id: '10',                               // không trùng với sản phẩm khác
   order: 1,                               // tuỳ chọn; số nhỏ hiện trước
   name: 'Tên sản phẩm',
-  description: 'Một câu ngắn, giọng kể chuyện',
+  description: 'Một câu ngắn, dễ hiểu',
   image: '/products/ten-anh.webp',        // tuỳ chọn; bỏ trống → ảnh mặc định
-  category: 'Đồ bếp',                     // phải nằm trong CATEGORIES (src/config/site.ts)
+  category: 'Dụng cụ tập',                // phải nằm trong CATEGORIES (src/config/site.ts)
   price: '129.000đ',                      // tuỳ chọn
   badge: 'Đáng mua',                      // tuỳ chọn
   shopeeUrl: 'https://s.shopee.vn/xxxx',  // link affiliate; để trống → card hiện "Sắp có link"
@@ -37,15 +37,15 @@ Thư mục `dist/` là site tĩnh, deploy được lên Vercel, Netlify, Cloudfl
 
 - Thứ tự hiển thị theo `order`, số nhỏ hiện trước. Muốn đưa một món lên đầu, chỉ cần đổi số `order` (ví dụ `0` hoặc `-1`), không cần di chuyển cả khối code. Sản phẩm không có `order` xếp sau cùng, theo thứ tự trong file.
 - Bộ lọc danh mục chỉ hiện khi có từ 6 sản phẩm trở lên và ít nhất 2 danh mục. Danh mục chưa có sản phẩm tự động bị ẩn.
-- Nếu mảng rỗng, trang hiện thông báo "Chúng mình đang cập nhật…".
+- Nếu mảng rỗng, trang hiện thông báo "Mình đang cập nhật…".
 
 **Ảnh sản phẩm:** dùng ảnh vuông khoảng 800×800, định dạng `.webp` hoặc `.jpg`, dung lượng dưới 100KB. Có thể đặt file vào `public/products/` hoặc dán link ảnh đầy đủ. Sản phẩm chưa có ảnh, hoặc có link ảnh bị lỗi, sẽ tự hiện ảnh mặc định `public/products/default.svg`.
 
 ## Thông tin kênh và link
 
-Sửa trong [`src/config/site.ts`](src/config/site.ts): tên kênh, tagline, avatar, TikTok handle/URL, email liên hệ và danh mục.
+Sửa trong [`src/config/site.ts`](src/config/site.ts): tên kênh, tagline, avatar, TikTok handle/URL, link Facebook, email liên hệ và danh mục.
 
-Khi đã có domain thật, thay `https://chuyennhachungminh.vn/` trong [`index.html`](index.html) (canonical, `og:url`, `og:image`).
+Khi đã có domain thật, thay `https://whybody.vn/` trong [`index.html`](index.html) (canonical, `og:url`, `og:image`).
 
 ## Tracking
 
@@ -63,7 +63,7 @@ Card sản phẩm dùng thẻ `<a target="_blank">` thay vì `window.open`, vì 
 
 ```
 src/
-  config/site.ts        Thông tin kênh, link TikTok, danh mục
+  config/site.ts        Thông tin kênh, link TikTok/Facebook, danh mục
   data/products.ts      Danh sách sản phẩm (file duy nhất cần sửa thường xuyên)
   types/product.ts      Kiểu dữ liệu Product
   lib/tracking.ts       Click tracking, kiểm tra URL
@@ -73,7 +73,7 @@ src/
     ProductSection, CategoryFilter    Danh sách và bộ lọc (filter dính trên đầu khi cuộn)
     ProductCard, ProductLink,
     ProductImage, ProductCta, Badge   Các phần của card sản phẩm
-    TikTokSection
+    TikTokSection                     Khối theo dõi kênh (TikTok + Facebook)
     EmptyState, Reveal, SectionTitle, icons
   entry-server.tsx      Dùng khi build để prerender HTML
 scripts/prerender.mjs   Ghi HTML đã render vào dist/index.html
@@ -81,7 +81,20 @@ scripts/prerender.mjs   Ghi HTML đã render vào dist/index.html
 
 ## Ghi chú thiết kế
 
-- Màu `#E8897D` dùng cho điểm nhấn. Nút CTA dùng tông đậm hơn `#B85246` để chữ trắng đạt chuẩn tương phản WCAG AA (≥ 4.5:1).
-- Chữ phụ dùng `#6B625D` thay cho `#777`, vì `#777` trên nền kem không đạt chuẩn AA.
+Nền sáng, màu lấy từ logo `public/logo.png`. Toàn bộ màu khai báo trong `@theme` của [`src/index.css`](src/index.css):
+
+| Token | Màu | Dùng cho |
+| --- | --- | --- |
+| `bg` | `#F3FBFC` | Nền trang (trắng ánh xanh) |
+| `surface` / `surface-2` | `#FFFFFF` / `#E6F7F8` | Card, khung ảnh |
+| `primary` | `#00F6FB` | Cyan neon: nền nút CTA, chip đang chọn, glow (không dùng cho chữ) |
+| `primary-strong` | `#00737A` | Teal đậm: giá, chữ nhấn, viền focus (đạt AA trên nền trắng) |
+| `on-primary` | `#001416` | Chữ trên nền cyan (tương phản ~15:1) |
+| `ink` | `#0B1417` | Chữ chính |
+| `muted` | `#4E6267` | Chữ phụ (đạt AA) |
+| `line` | `#D5ECEE` | Viền |
+
+- Tiêu đề dùng Montserrat đậm nghiêng cho giống chữ trong logo, nội dung dùng Be Vietnam Pro.
+- Avatar (`avatar.png`), `apple-touch-icon.png` và `og-image.png` được tạo từ `logo.png`. Nếu đổi logo, tạo lại các file này, ví dụ: `ffmpeg -i public/logo.png -vf scale=256:256 public/avatar.png`.
 - Card sản phẩm dạng ngang (ảnh trái, nội dung phải): 1 cột trên điện thoại, 2 cột từ 768px trở lên.
 - Animation tự tắt khi người dùng bật "Giảm chuyển động" trong cài đặt máy.

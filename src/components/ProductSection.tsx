@@ -31,7 +31,7 @@ export default function ProductSection({ products }: { products: Product[] }) {
 
   return (
     <section ref={sectionRef} id="san-pham" aria-labelledby="products-title" className="mt-8 scroll-mt-2">
-      <SectionTitle id="products-title" title="Đồ hay nhà mình đã dùng" subtitle={`${products.length} món đã được chia sẻ trên TikTok`} />
+      <SectionTitle id="products-title" title="Đồ tập mình đã dùng" subtitle={`${products.length} món đã được chia sẻ trên TikTok`} />
 
       {showFilter && <CategoryFilter categories={categories} active={active} onChange={handleChange} counts={counts} />}
 
@@ -49,8 +49,8 @@ export default function ProductSection({ products }: { products: Product[] }) {
           </ul>
         </Reveal>
       ) : (
-        <p className="mt-6 rounded-[18px] border border-dashed border-line bg-white px-5 py-8 text-center text-muted">
-          Danh mục này chưa có sản phẩm, quay lại sau nhé ❤️
+        <p className="mt-6 rounded-[18px] border border-dashed border-line bg-surface px-5 py-8 text-center text-muted">
+          Danh mục này chưa có sản phẩm, quay lại sau nhé 💪
         </p>
       )}
     </section>

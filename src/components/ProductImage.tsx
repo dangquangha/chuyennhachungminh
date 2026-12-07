@@ -24,7 +24,7 @@ export default function ProductImage({ src, alt, className = '', priority = fals
   const imageSrc = src?.trim() && !failed ? src : DEFAULT_PRODUCT_IMAGE
 
   return (
-    <div className={`relative overflow-hidden bg-blush ${className}`}>
+    <div className={`relative overflow-hidden bg-surface-2 ${className}`}>
       <img
         ref={imgRef}
         src={imageSrc}

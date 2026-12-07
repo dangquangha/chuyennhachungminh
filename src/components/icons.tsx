@@ -29,6 +29,14 @@ export function TikTokIcon(props: IconProps) {
   )
 }
 
+export function FacebookIcon(props: IconProps) {
+  return (
+    <svg {...base} viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21Z" />
+    </svg>
+  )
+}
+
 export function SparkleIcon(props: IconProps) {
   return (
     <svg {...base} viewBox="0 0 20 20" fill="currentColor" {...props}>

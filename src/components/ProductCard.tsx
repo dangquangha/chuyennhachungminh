@@ -12,8 +12,8 @@ export default function ProductCard({ product, priority }: { product: Product; p
     <li className="flex">
       <ProductLink
         product={product}
-        className={`group flex w-full flex-row overflow-hidden rounded-[18px] border border-line bg-white shadow-soft transition duration-200 ${
-          available ? 'hover:-translate-y-0.5 hover:shadow-lift' : 'opacity-80'
+        className={`group flex w-full flex-row overflow-hidden rounded-[18px] border border-line bg-surface shadow-soft transition duration-200 ${
+          available ? 'hover:-translate-y-0.5 hover:border-primary-strong/40 hover:shadow-lift' : 'opacity-80'
         }`}
       >
         {/* Card ngang: ảnh vuông cố định bên trái (không bị cắt dù nội dung cao hơn) */}

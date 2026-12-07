@@ -2,21 +2,28 @@
 
 @theme {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  /* Chữ đậm nghiêng giống logo WHY BODY? */
+  --font-display: 'Montserrat', 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #fff9f5;
-  --color-blush: #fbe9e3;
-  --color-primary: #e8897d;
-  /* Bản đậm hơn của primary, đủ tương phản (≥4.5:1) cho chữ trắng trên nút */
-  --color-primary-strong: #b85246;
-  --color-primary-hover: #a4473c;
-  --color-ink: #333333;
-  /* #777 trên nền kem chỉ ~4.3:1, dùng xám ấm đậm hơn chút để đạt AA */
-  --color-muted: #6b625d;
-  --color-line: #f0e6e0;
+  /* Bảng màu lấy từ logo (cyan neon + đen), trên nền sáng ánh xanh */
+  --color-bg: #f3fbfc;
+  --color-surface: #ffffff;
+  --color-surface-2: #e6f7f8;
+  /* Cyan neon của logo: chỉ dùng làm nền (nút, chip), không dùng cho chữ trên nền sáng */
+  --color-primary: #00f6fb;
+  --color-primary-hover: #00dde2;
+  /* Teal đậm cho chữ/điểm nhấn trên nền sáng (tương phản ~5.6:1 trên trắng, đạt AA) */
+  --color-primary-strong: #00737a;
+  /* Chữ trên nền cyan: đen ánh xanh (tương phản ~15:1) */
+  --color-on-primary: #001416;
+  --color-ink: #0b1417;
+  /* Xám xanh, đạt AA (~6.4:1) trên nền trắng */
+  --color-muted: #4e6267;
+  --color-line: #d5ecee;
 
-  --shadow-soft: 0 1px 2px rgb(120 72 56 / 0.04), 0 4px 16px rgb(120 72 56 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(120 72 56 / 0.05), 0 12px 28px rgb(120 72 56 / 0.1);
+  --shadow-soft: 0 1px 2px rgb(0 60 64 / 0.05), 0 4px 16px rgb(0 60 64 / 0.07);
+  --shadow-lift: 0 2px 4px rgb(0 60 64 / 0.06), 0 12px 28px rgb(0 160 166 / 0.16);
+  --shadow-glow: 0 0 0 1px rgb(0 200 206 / 0.45), 0 0 22px rgb(0 246 251 / 0.45);
 }
 
 @layer base {
@@ -24,11 +31,15 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    color-scheme: light;
   }
 
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-bg font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
+    /* Quầng sáng cyan mờ phía trên, giống glow của logo */
+    background-image: radial-gradient(60rem 28rem at 50% -8rem, rgb(0 246 251 / 0.22), transparent 70%);
+    background-repeat: no-repeat;
   }
 
   :focus-visible {
@@ -53,8 +64,8 @@
 @layer components {
   /* Nút tròn chỉ có icon (44px — đủ lớn để bấm bằng ngón tay) */
   .btn-icon {
-    @apply grid size-11 place-items-center rounded-full bg-white text-ink shadow-soft ring-1 ring-line transition;
-    @apply hover:text-primary-strong hover:ring-primary/50 active:scale-[0.94];
+    @apply grid size-11 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-line transition;
+    @apply hover:text-primary-strong hover:ring-primary-strong/50 active:scale-[0.94];
   }
 }
 
