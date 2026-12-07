@@ -22,7 +22,7 @@ export default function Header() {
       <h1 className="mt-4 font-display text-[1.9rem] leading-tight font-black tracking-tight text-ink italic">
         {first} {rest.length > 0 && <span className="text-primary-strong">{rest.join(' ')}</span>}
       </h1>
-      <p className="mt-1 text-[0.95rem] text-balance text-muted">{SITE.tagline}</p>
+      {/* <p className="mt-1 text-[0.95rem] text-balance text-muted">{SITE.tagline}</p> */}
 
       {false && (
         <div className="mt-3 flex justify-center gap-3">
