@@ -55,6 +55,8 @@ Toàn bộ code tracking nằm trong [`src/lib/tracking.ts`](src/lib/tracking.ts
 - `trackEvent(...)`: tự gửi event tới **GA4** (`gtag`), **Meta Pixel** (`fbq`) và **TikTok Pixel** (`ttq`) nếu script tương ứng đã được nhúng. Chưa nhúng thì không có gì xảy ra.
 - Link sản phẩm được giữ nguyên như link lấy từ Shopee Affiliate, không gắn thêm UTM: khi chuyển hướng, Shopee tự bỏ UTM lạ và chỉ giữ mã affiliate. Doanh thu theo từng link xem trong trang Shopee Affiliate.
 
+**Vercel Web Analytics** đã được bật sẵn (`inject()` trong [`src/main.tsx`](src/main.tsx)). Sau khi deploy lên Vercel, vào project → tab **Analytics** → bấm **Enable** để bắt đầu xem lượt truy cập.
+
 Để bật analytics, dán snippet của GA4, Meta hoặc TikTok vào `<head>` của `index.html`. Không cần sửa component.
 
 Card sản phẩm dùng thẻ `<a target="_blank">` thay vì `window.open`, vì cách này ổn định hơn trong in-app browser của TikTok, không bị chặn popup và vẫn hỗ trợ nhấn giữ để copy link.
